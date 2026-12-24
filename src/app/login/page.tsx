@@ -206,7 +206,7 @@ export default function LoginPage() {
               <p className="text-xs text-[var(--muted)]">
                 Not enrolled yet?{" "}
                 <Link href="/#register" className="text-[#185FA5] hover:underline font-medium">
-                  Register for Batch 4
+                  Ask about the next class
                 </Link>
               </p>
               <p className="text-xs text-[var(--muted)]">
