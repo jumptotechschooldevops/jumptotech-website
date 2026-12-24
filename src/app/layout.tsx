@@ -4,10 +4,7 @@ import "./globals.css";
 import { ThemeProvider } from "@/components/ThemeProvider";
 import { LanguageProvider } from "@/contexts/LanguageContext";
 import { AppStateProvider } from "@/contexts/AppStateContext";
-import { Navbar } from "@/components/Navbar";
-import { Footer } from "@/components/Footer";
-import { AnnouncementBanner } from "@/components/AnnouncementBanner";
-import { StickyCTA } from "@/components/StickyCTA";
+import { SiteFrame } from "@/components/SiteFrame";
 import { ChatBot } from "@/components/ChatBot";
 
 const geistSans = Geist({
@@ -21,11 +18,13 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "JumpToTech DevOps School — Become a DevOps Engineer in 7 Months",
+  title: "JumpToTech | DevOps & Cybersecurity",
   description:
-    "Hands-on DevOps bootcamp in Chicago. Batch 4 starts June 1, 2026. $700/month payment plan. Linux, Docker, Kubernetes, AWS, Terraform and more.",
+    "Explore live DevOps and Cybersecurity programs, practice with JumpToTech Labs and access the student portal.",
   keywords: [
     "DevOps bootcamp",
+    "Cybersecurity",
+    "JumpToTech Labs",
     "DevOps school",
     "Kubernetes",
     "Docker",
@@ -37,9 +36,9 @@ export const metadata: Metadata = {
     "online bootcamp",
   ],
   openGraph: {
-    title: "JumpToTech DevOps School — Become a DevOps Engineer in 7 Months",
+    title: "JumpToTech | DevOps & Cybersecurity",
     description:
-      "Hands-on DevOps bootcamp. Batch 4 starts June 1, 2026. $700/month payment plan. Linux, Docker, Kubernetes, AWS, Terraform and more.",
+      "Learn cloud engineering and cybersecurity in live online classes and practice with JumpToTech Labs.",
     type: "website",
   },
 };
@@ -52,16 +51,12 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased min-h-screen pb-16`}
+        className={`${geistSans.variable} ${geistMono.variable} antialiased min-h-screen`}
       >
         <ThemeProvider>
           <LanguageProvider>
             <AppStateProvider>
-              <AnnouncementBanner />
-              <Navbar />
-              <main>{children}</main>
-              <Footer />
-              <StickyCTA />
+              <SiteFrame>{children}</SiteFrame>
               <ChatBot />
             </AppStateProvider>
           </LanguageProvider>

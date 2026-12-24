@@ -4,6 +4,7 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { UserPlus, Rocket, Eye, EyeOff, CheckCircle2 } from "lucide-react";
+import { school } from "@/lib/school";
 import { supabase } from "@/lib/supabase";
 
 export default function RegisterPage() {
@@ -69,7 +70,7 @@ export default function RegisterPage() {
       });
     }
 
-    const instructorEmail = process.env.NEXT_PUBLIC_INSTRUCTOR_EMAIL ?? "aisalkynaidarova8@gmail.com";
+    const instructorEmail = process.env.NEXT_PUBLIC_INSTRUCTOR_EMAIL || school.email;
     const body = `New student signed up:%0A%0AName: ${encodeURIComponent(form.fullName)}%0AEmail: ${encodeURIComponent(form.email)}%0APhone: ${encodeURIComponent(form.phone)}`;
     window.open(`mailto:${instructorEmail}?subject=New%20Student%20Registration%20%E2%80%94%20JumpToTech&body=${body}`);
 

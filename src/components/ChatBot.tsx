@@ -165,16 +165,17 @@ export function ChatBot() {
     <>
       <button
         onClick={() => setIsOpen(true)}
-        className={`fixed bottom-20 right-6 p-4 bg-[#185FA5] text-white rounded-full shadow-lg hover:scale-105 transition-transform z-50 ${isOpen ? 'hidden' : ''}`}
+        aria-label="JumpToTech Support"
+        className={`fixed bottom-4 right-3 sm:bottom-6 sm:right-6 p-3 sm:p-4 bg-[#185FA5] text-white rounded-full shadow-lg hover:scale-105 transition-transform z-50 ${isOpen ? 'hidden' : ''}`}
       >
         <MessageCircle size={24} />
       </button>
 
       {isOpen && (
-        <div className="fixed bottom-20 right-6 w-80 bg-[var(--card-bg)] border border-[var(--border)] rounded-2xl shadow-2xl z-50 overflow-hidden flex flex-col h-96">
+        <div className="fixed bottom-4 right-3 sm:bottom-6 sm:right-6 w-80 max-w-[calc(100vw-1.5rem)] max-h-[calc(100dvh-2rem)] bg-[var(--card-bg)] border border-[var(--border)] rounded-2xl shadow-2xl z-50 overflow-hidden flex flex-col h-96">
           <div className="bg-[#185FA5] p-4 text-white flex justify-between items-center shrink-0">
             <h3 className="font-bold">JumpToTech Support</h3>
-            <button onClick={() => setIsOpen(false)} className="text-white/80 hover:text-white">
+            <button aria-label="Close support chat" onClick={() => setIsOpen(false)} className="text-white/80 hover:text-white">
               <X size={20} />
             </button>
           </div>

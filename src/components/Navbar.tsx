@@ -1,6 +1,8 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
+import { school } from "@/lib/school";
 import { usePathname, useRouter } from "next/navigation";
 import { ThemeToggle } from "./ThemeToggle";
 import { Menu, X, Rocket, Lock, LogOut } from "lucide-react";
@@ -21,6 +23,18 @@ export function Navbar() {
     router.push("/");
   };
 
+  const labsLink = (
+    <a
+      href={school.labs}
+      target="_blank"
+      rel="noopener noreferrer"
+      onClick={() => setOpen(false)}
+      className="block px-3 py-2 xl:p-0 text-sm font-semibold text-[var(--primary)] dark:text-blue-300 hover:underline"
+    >
+      Labs
+    </a>
+  );
+
   const links = [
     { href: "/", label: lang === "ru" ? "Главная" : "Home" },
     { href: "/modules", label: lang === "ru" ? "Модули" : "Modules" },
@@ -36,18 +50,15 @@ export function Navbar() {
         <div className="flex items-center justify-between h-16">
           {/* Logo */}
           <Link href="/" className="flex items-center gap-2.5 group">
-            <div className="w-8 h-8 rounded-lg hero-gradient flex items-center justify-center">
-              <Rocket size={16} className="text-white" />
-            </div>
+            <Image src="/school/jt.svg" width={44} height={24} alt="" className="bg-[#04091c] rounded-lg p-1" />
             <span className="font-bold text-sm sm:text-base leading-tight">
               <span className="text-[var(--primary)]">JumpTo</span>
               <span className="text-[var(--foreground)]">Tech</span>
-              <span className="hidden sm:inline text-[var(--muted)] font-normal"> DevOps School</span>
             </span>
           </Link>
 
           {/* Desktop nav */}
-          <div className="hidden md:flex items-center gap-4">
+          <div className="hidden xl:flex items-center gap-4">
             {links.map((l) => {
               const isActive = pathname === l.href || (l.href === '/admin/projects' && pathname.startsWith('/admin'));
               return (
@@ -63,6 +74,7 @@ export function Navbar() {
                 {l.label}
               </Link>
             )})}
+            {labsLink}
 
             <button
               onClick={toggleLang}
@@ -78,7 +90,7 @@ export function Navbar() {
               <div className="flex items-center gap-2">
                 <Link
                   href="/modules"
-                  className="flex items-center gap-1.5 px-3 py-2 rounded-lg bg-[#1D9E75]/10 text-[#1D9E75] text-sm font-medium hover:bg-[#1D9E75]/20 transition-colors"
+                  className="flex items-center gap-1.5 max-w-44 truncate px-3 py-2 rounded-lg bg-[#1D9E75]/10 text-[#1D9E75] text-sm font-medium hover:bg-[#1D9E75]/20 transition-colors"
                 >
                   <Rocket size={14} />
                   {displayName ? `Hi ${displayName.split(" ")[0]}` : (lang === "ru" ? "Портал" : "My Portal")}
@@ -103,7 +115,7 @@ export function Navbar() {
           </div>
 
           {/* Mobile */}
-          <div className="flex md:hidden items-center gap-2">
+          <div className="flex xl:hidden items-center gap-2">
             <button
               onClick={toggleLang}
               className="px-2 py-1 rounded-md text-xs font-semibold border border-[var(--border)] text-[var(--muted)]"
@@ -114,7 +126,8 @@ export function Navbar() {
             <button
               onClick={() => setOpen(!open)}
               className="w-9 h-9 rounded-lg flex items-center justify-center bg-[var(--muted-bg)] hover:bg-[var(--border)] transition-colors"
-              aria-label="Menu"
+              aria-label={lang === "ru" ? "Меню" : "Menu"}
+              aria-expanded={open}
             >
               {open ? <X size={18} /> : <Menu size={18} />}
             </button>
@@ -123,7 +136,7 @@ export function Navbar() {
 
         {/* Mobile menu */}
         {open && (
-          <div className="md:hidden border-t border-[var(--border)] py-3 space-y-1">
+          <div className="xl:hidden max-h-[calc(100dvh-4rem)] overflow-y-auto border-t border-[var(--border)] py-3 space-y-1">
             {links.map((l) => {
               const isActive = pathname === l.href || (l.href === '/admin/projects' && pathname.startsWith('/admin'));
               return (
@@ -140,6 +153,7 @@ export function Navbar() {
                 {l.label}
               </Link>
             )})}
+            {labsLink}
             {mounted && loggedIn ? (
               <>
                 <Link

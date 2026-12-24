@@ -2,20 +2,21 @@
 
 import { useState } from "react";
 import { useLanguage } from "@/contexts/LanguageContext";
+import { school } from "@/lib/school";
 import { ChevronDown } from "lucide-react";
 
 const faqs = [
   {
-    qEn: "What experience do I need?",
-    aEn: "No prior experience is required. We start from the very basics — how computers and networks work — and progress to production-grade DevOps tools. If you've used a computer, you can join.",
-    qRu: "Какой опыт нужен?",
-    aRu: "Опыт не требуется. Мы начинаем с самых основ — как работают компьютеры и сети — и постепенно переходим к профессиональным инструментам DevOps. Если вы умеете пользоваться компьютером — вы можете присоединиться.",
+    qEn: "What experience do I need for DevOps?",
+    aEn: "The seven-month DevOps program starts with the basics of computers and networks. You can join without prior IT experience.",
+    qRu: "Какой опыт нужен для DevOps?",
+    aRu: "На семимесячном курсе DevOps мы начинаем с устройства компьютеров и сетей. Можно присоединиться без опыта в IT.",
   },
   {
     qEn: "How are classes held?",
-    aEn: "All classes are held live online via Zoom, Monday–Friday from 6PM to 9PM CST. You get real-time access to your instructor and classmates, with interactive Q&A every session.",
+    aEn: "Classes are live on Zoom. You can ask your instructor questions and work with classmates. Contact us for the schedule of the next group.",
     qRu: "Как проходят занятия?",
-    aRu: "Все занятия проходят вживую онлайн через Zoom, с понедельника по пятницу с 18:00 до 21:00 по CST. У вас будет прямой доступ к преподавателю и возможность задавать вопросы на каждом занятии.",
+    aRu: "Занятия проходят в Zoom с преподавателем и группой. Напишите нам, чтобы узнать расписание следующего набора.",
   },
   {
     qEn: "What if I miss a class?",
@@ -25,15 +26,15 @@ const faqs = [
   },
   {
     qEn: "Do you help with job placement?",
-    aEn: "Yes. We offer resume reviews, LinkedIn profile optimization, mock technical interviews, and connect you with our network of hiring partners. Most graduates are employed within 3 months of completing the program.",
+    aEn: "We review résumés and LinkedIn profiles and run practice interviews. Ask us which services are included in your program.",
     qRu: "Помогаете ли с трудоустройством?",
-    aRu: "Да. Мы помогаем с составлением резюме, оптимизацией профиля LinkedIn, проводим мок-интервью и подключаем вас к нашей сети компаний-партнёров. Большинство выпускников находят работу в течение 3 месяцев после завершения программы.",
+    aRu: "Мы помогаем с резюме и профилем LinkedIn, проводим пробные собеседования. Уточните у нас, какие услуги входят в вашу программу.",
   },
   {
     qEn: "What is the payment plan?",
-    aEn: "$700/month for 7 months, totaling $5,000. Full upfront payment is also accepted at a discounted rate of $4,800. Payment plans are flexible — contact us to discuss options.",
+    aEn: "Tell us which program you’re interested in and we’ll share the current tuition and payment options.",
     qRu: "Какой план оплаты?",
-    aRu: "$700/месяц на протяжении 7 месяцев — итого $5,000. Полная оплата вперёд принимается по сниженной цене $4,800. Условия оплаты гибкие — свяжитесь с нами для обсуждения вариантов.",
+    aRu: "Напишите, какая программа вас интересует. Мы расскажем о стоимости и вариантах оплаты для следующего набора.",
   },
 ];
 
@@ -43,6 +44,7 @@ function FAQItem({ q, a }: { q: string; a: string }) {
   return (
     <div className="border border-[var(--border)] rounded-xl overflow-hidden">
       <button
+        aria-expanded={open}
         onClick={() => setOpen(!open)}
         className="w-full text-left px-5 py-4 flex items-center justify-between gap-4 hover:bg-[var(--muted-bg)] transition-colors"
       >
@@ -71,10 +73,8 @@ export function FAQ() {
           {t("Frequently Asked Questions", "Часто задаваемые вопросы")}
         </h2>
         <p className="text-[var(--muted)] text-sm">
-          {t(
-            "Have more questions? Call us at 872-806-5906",
-            "Остались вопросы? Позвоните нам: 872-806-5906"
-          )}
+          {t("Have more questions? Call us at", "Остались вопросы? Позвоните нам")}{" "}
+          <a className="underline underline-offset-4" href={school.tel}>{school.phone}</a>
         </p>
       </div>
 

@@ -1,5 +1,7 @@
 import Link from "next/link";
-import { Rocket, Code2, Play, MessageSquare } from "lucide-react";
+import Image from "next/image";
+import { school } from "@/lib/school";
+import { Code2, Play, MessageSquare } from "lucide-react";
 
 export function Footer() {
   return (
@@ -9,19 +11,27 @@ export function Footer() {
           {/* Brand */}
           <div className="md:col-span-2 space-y-3">
             <div className="flex items-center gap-2.5">
-              <div className="w-8 h-8 rounded-lg hero-gradient flex items-center justify-center">
-                <Rocket size={16} className="text-white" />
-              </div>
+              <Image src="/school/jt.svg" width={44} height={24} alt="" className="bg-[#04091c] rounded-lg p-1" />
               <span className="font-bold">
-                <span className="text-[var(--primary)]">JumpTo</span>Tech DevOps School
+                <span className="text-[var(--primary)]">JumpTo</span>Tech
               </span>
             </div>
             <p className="text-sm text-[var(--muted)] max-w-xs leading-relaxed">
-              Hands-on DevOps education covering Git, Linux, Docker, Kubernetes, Terraform, AWS, and more. Built for engineers who want to ship faster and smarter.
+              Live DevOps and Cybersecurity classes with guided practice in JumpToTech Labs.
             </p>
+            <div className="flex flex-wrap gap-x-4 gap-y-2 text-sm">
+              <a href={school.tel} className="hover:underline">{school.phone}</a>
+              <a href={`mailto:${school.email}`} className="hover:underline break-all">{school.email}</a>
+            </div>
+            <div className="flex flex-wrap gap-4 text-sm">
+              <Link href="/#programs" className="hover:underline">Programs</Link>
+              <a href={school.labs} target="_blank" rel="noopener noreferrer" className="hover:underline">JumpToTech Labs</a>
+              <Link href="/#career" className="hover:underline">Career AI</Link>
+              <Link href="/#register" className="hover:underline">Enrollment</Link>
+            </div>
             <div className="flex items-center gap-3 pt-2">
               <a
-                href="https://github.com/jumptotech"
+                href="https://github.com/jumptotechschooldevops"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="w-8 h-8 rounded-lg bg-[var(--muted-bg)] flex items-center justify-center hover:bg-[var(--border)] transition-colors"

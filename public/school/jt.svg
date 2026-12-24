@@ -1,0 +1,7 @@
+<svg viewBox="0 0 102 54" xmlns="http://www.w3.org/2000/svg" fill="none">
+<defs><linearGradient id="paint" x1=".12" y1=".75" x2=".95" y2=".05"><stop stop-color="#8b43ff"/><stop offset="1" stop-color="#167dff"/></linearGradient>
+<linearGradient id="arc" x1="0" y1=".5" x2="1" y2=".5"><stop stop-color="#1f97ff"/><stop offset=".5" stop-color="#7542fb"/><stop offset=".94" stop-color="#ff7a00"/></linearGradient></defs>
+<path fill="#fff" d="M29 3H45L36 35c-5 1.4-10.7 2-16.2 1.9L29 3ZM9 42q11 3.2 24.6 2Q28 52 17 52H6Z"/>
+<path fill="url(#paint)" d="M49 4h35l-3.5 12h-35ZM54 19h15.6l-10 33H44Z"/>
+<path fill="#070e21" d="M1 31Q31 47 94 8l1 3Q42 58 1 31Z"/>
+<path fill="url(#arc)" d="M0 34Q33 49 94 10l-6-1L101 3v13l-5-4C68 37 23 53 0 34Z"/></svg>
