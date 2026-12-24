@@ -24,6 +24,7 @@ const tagLabels: Record<string, string> = {
   deadline: "DEADLINE",
 };
 
+// The archive stores calendar dates without times. Format them in UTC on both server and client.
 function Archive() {
   const { t } = useLanguage();
   return (
@@ -58,6 +59,7 @@ function Archive() {
                   <p className="text-xs text-[var(--muted)] leading-relaxed mb-2">{ann.body}</p>
                   <p className="text-[10px] text-[var(--muted)]">
                     {new Date(ann.date).toLocaleDateString("en-US", {
+                      timeZone: "UTC",
                       month: "long",
                       day: "numeric",
                       year: "numeric",
@@ -96,6 +98,7 @@ function Archive() {
                         </span>
                         <span className="text-[10px] text-[var(--muted)] shrink-0">
                           {new Date(disc.date).toLocaleDateString("en-US", {
+                            timeZone: "UTC",
                             month: "short",
                             day: "numeric",
                           })}
